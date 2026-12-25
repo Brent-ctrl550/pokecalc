@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e3350d">
+    <title>PokéCalc — Pokédex Calculator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='white' stroke='%23192334' stroke-width='3'/%3E%3Cpath d='M2 20a18 18 0 0 1 36 0z' fill='%23e3350d'/%3E%3Cpath d='M3 20h34' stroke='%23192334' stroke-width='4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='white' stroke='%23192334' stroke-width='3'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PokéCalc home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>POKÉCALC</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Your adventure, calculated locally</span>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">POKÉDEX FIELD TOOL · NO. 001</p>
+        <h1 id="page-title">Train your<br><span>brain.</span></h1>
+        <p class="intro-copy">Your trusty sidekick for quick calculations, tricky functions, and every little puzzle along the way.</p>
+        <div class="feature-list" aria-label="Calculator features">
+          <div class="feature"><span class="feature-icon">✦</span><span>16 useful moves</span></div>
+          <div class="feature"><span class="feature-icon">✦</span><span>Trig moves in degrees</span></div>
+          <div class="feature"><span class="feature-icon">✦</span><span>Works right here in your browser</span></div>
+        </div>
+        <div class="decorative-orbit" aria-hidden="true">
+          <span class="orbit-ring"></span><span class="orbit-core">⚡</span>
+          <span class="orbit-label orbit-label-top">sin θ</span>
+          <span class="orbit-label orbit-label-bottom">√x</span>
+        </div>
+      </section>
+
+      <section class="calculator" aria-label="Scientific calculator">
+        <div class="calc-heading">
+          <div>
+            <p class="calc-kicker">TRAINER'S TOOLKIT / 01</p>
+            <h2>Field Calculator</h2>
+          </div>
+          <span class="angle-badge"><span class="status-dot"></span> DEG</span>
+        </div>
+
+        <form id="calculator-form" novalidate>
+          <label class="field-label" for="operation">Choose a move</label>
+          <div class="select-wrap">
+            <select id="operation" name="operation">
+              <optgroup label="Basic">
+                <option value="add">Addition <span>+</span></option>
+                <option value="subtract">Subtraction</option>
+                <option value="multiply">Multiplication</option>
+                <option value="divide">Division</option>
+                <option value="power">Power</option>
+              </optgroup>
+              <optgroup label="Functions">
+                <option value="sqrt">Square root</option>
+                <option value="ln">Natural log (ln)</option>
+                <option value="log10">Common log (log₁₀)</option>
+                <option value="sin">Sine (sin)</option>
+                <option value="cos">Cosine (cos)</option>
+                <option value="tan">Tangent (tan)</option>
+                <option value="asin">Inverse sine (sin⁻¹)</option>
+                <option value="acos">Inverse cosine (cos⁻¹)</option>
+                <option value="atan">Inverse tangent (tan⁻¹)</option>
+              </optgroup>
+              <optgroup label="Constants">
+                <option value="e">Euler's number (e)</option>
+                <option value="pi">Pi (π)</option>
+              </optgroup>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+
+          <div id="number-fields" class="number-fields">
+            <div class="input-field" id="first-field">
+              <label class="field-label" for="first-number">First number</label>
+              <input id="first-number" name="first-number" type="number" step="any" inputmode="decimal" placeholder="e.g. 24" autocomplete="off">
+            </div>
+            <div class="input-field" id="second-field">
+              <label class="field-label" for="second-number">Second number</label>
+              <input id="second-number" name="second-number" type="number" step="any" inputmode="decimal" placeholder="e.g. 6" autocomplete="off">
+            </div>
+          </div>
+
+          <button class="calculate-button" type="submit">
+            <span>Use move</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div id="result-panel" class="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="result-topline"><span>FIELD NOTES</span><span class="result-spark" aria-hidden="true">✳</span></div>
+          <output id="result" for="operation first-number second-number">Awaiting calculation</output>
+          <p id="result-detail" class="result-detail">Choose a move to get started.</p>
+        </div>
+
+        <div class="calc-footer"><span>⌨</span> Trainer tip: press <kbd>Enter</kbd> to calculate</div>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>Ready for your next adventure.</span><span>POKÉCALC&nbsp; · &nbsp;TRAINER'S TOOLKIT</span></footer>
+  </body>
+</html>
